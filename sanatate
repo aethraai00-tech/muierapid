@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>la misto, fix asa la misto</title>
+  <meta name="description" content="ea e alexandra — nu bea, nu se drogeaas, nu condece.">
+  <meta property="og:title" content="la misto, fix asa la misto">
+  <meta property="og:description" content="ea e alexandra — nu bea, nu se drogeaas, nu condece.">
+  <style>
+    :root{
+      --max:1100px;
+      --bg1:#8ec5fc;
+      --bg2:#e0c3fc;
+      --ink:#0f1020;
+      --card:#ffffffee;
+      --shadow:0 10px 30px rgba(16,16,40,.12);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--ink);
+      background: radial-gradient(1200px 800px at 10% 10%, #fff8, #fff0 40%),
+                  linear-gradient(120deg, var(--bg1), var(--bg2));
+      background-attachment: fixed;
+      overflow-x:hidden;
+    }
+
+    /* FUN animated blobs */
+    .blob{
+      position:absolute; border-radius:50%;
+      filter: blur(40px); opacity:.45; mix-blend-mode:soft-light; pointer-events:none;
+    }
+    .b1{ width:480px; height:480px; background:#ffdd57; left:-120px; top:-120px; animation: float1 12s ease-in-out infinite;}
+    .b2{ width:520px; height:520px; background:#7bed9f; right:-140px; top:30vh; animation: float2 14s ease-in-out infinite;}
+    .b3{ width:420px; height:420px; background:#ff6b81; left:20vw; bottom:-120px; animation: float3 16s ease-in-out infinite;}
+
+    @keyframes float1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(40px,30px)} }
+    @keyframes float2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-30px,20px)} }
+    @keyframes float3 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(20px,-40px)} }
+
+    header{
+      min-height:100vh; display:grid; place-items:center; position:relative; padding:24px;
+    }
+    .wrap{ width:100%; max-width:var(--max); margin:0 auto; position:relative; z-index:2; }
+    nav{
+      display:flex; justify-content:space-between; align-items:center; gap:16px;
+      padding:10px 14px; background:#ffffffaa; border:1px solid #ffffff70; border-radius:14px; backdrop-filter: blur(8px);
+      box-shadow: var(--shadow);
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.3px;
+    }
+    .brand .logo{
+      width:34px; height:34px; display:grid; place-items:center; border-radius:10px;
+      background:#111; color:#fff; font-size:18px;
+    }
+    .nav-links a{ text-decoration:none; color:#111; padding:8px 12px; border-radius:10px; }
+    .nav-links a:hover{ background:#00000008 }
+    .cta{
+      text-decoration:none; padding:10px 14px; border-radius:12px; border:1px solid #111; background:#111; color:#fff;
+    }
+
+    .hero{
+      margin-top:20px; display:grid; gap:24px; grid-template-columns: 1.15fr 1fr; align-items:center;
+    }
+    .title{
+      font-size: clamp(32px, 6vw, 64px); line-height:1.05; margin:0 0 12px;
+      letter-spacing:-.5px;
+    }
+    .subtitle{ font-size: clamp(16px,2.2vw,22px); margin:0 0 16px; color:#1c1d2a; }
+    .funny{
+      display:inline-flex; align-items:center; gap:10px; padding:8px 12px; border-radius:999px;
+      background:#fff; border:1px dashed #00000025; font-size:14px;
+    }
+
+    .card{
+      background:var(--card); border:1px solid #ffffff; border-radius:var(--radius); padding:20px; box-shadow:var(--shadow);
+    }
+    .badge{
+      display:inline-flex; gap:8px; align-items:center; font-weight:700; background:#111; color:#fff;
+      padding:8px 12px; border-radius:999px; font-size:14px; letter-spacing:.2px;
+    }
+    .list{ display:grid; gap:12px; margin-top:12px; }
+    .li{
+      display:flex; align-items:center; gap:12px; padding:12px 14px; background:#fff; border:1px solid #ececf3; border-radius:14px;
+      transition: transform .15s ease;
+    }
+    .li:hover{ transform: translateY(-3px) rotate(-.2deg); }
+    .li .ico{ font-size:20px }
+    .actions{ display:flex; gap:12px; margin-top:14px; flex-wrap:wrap; }
+    .btn{
+      display:inline-flex; align-items:center; gap:10px; padding:12px 16px; border-radius:12px; border:1px solid #111; text-decoration:none; color:#111; background:#fff;
+      transition: transform .1s ease, box-shadow .1s ease; box-shadow: var(--shadow);
+    }
+    .btn:hover{ transform: translateY(-2px) }
+    .btn.primary{ background:#111; color:#fff; }
+    .mini{ font-size:13px; opacity:.8 }
+
+    main{ padding:40px 24px 70px; position:relative; }
+    .section{ width:100%; max-width:var(--max); margin:0 auto; }
+    .grid{
+      display:grid; gap:16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top:16px;
+    }
+    .tile{
+      background:#ffffffdd; border:1px solid #fff; border-radius:18px; padding:18px; box-shadow: var(--shadow);
+    }
+    footer{ padding:24px; text-align:center; color:#222; }
+    .heart{ animation: bop .9s infinite alternate ease-in-out }
+    @keyframes bop{ to { transform: scale(1.15) } }
+
+    /* small screens */
+    @media (max-width: 900px){
+      .hero{ grid-template-columns: 1fr; }
+      nav{ gap:8px; }
+      .nav-links{ display:none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- animated background blobs -->
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <header>
+    <div class="wrap">
+      <nav>
+        <div class="brand">
+          <div class="logo">😎</div>
+          <div>La Mișto™</div>
+        </div>
+        <div class="nav-links">
+          <a href="#despre">Despre</a>
+          <a href="#calitati">Calități</a>
+          <a href="#contact" class="cta">Contact</a>
+        </div>
+      </nav>
+
+      <div class="hero">
+        <div>
+          <h1 class="title">la misto, fix asa la misto</h1>
+          <p class="subtitle">ea e alexandra <span class="funny">✨ verificat 100% la mișto</span></p>
+          <div class="actions">
+            <a class="btn primary" href="#contact">Trimite un mesaj 💬</a>
+            <a class="btn" href="#calitati">Vezi calitățile ✨</a>
+          </div>
+          <p class="mini">*Pagina este fullscreen (Full HD ready), are animații și vibe glumeț. Nu încercați asta acasă fără umor.</p>
+        </div>
+
+        <div class="card">
+          <span class="badge">📸 Poza zilei</span>
+          <div style="margin-top:12px;border-radius:16px;overflow:hidden;border:1px solid #ececf3;">
+            <!-- Poți înlocui imaginea cu una a ta -->
+            <img src="https://picsum.photos/seed/lamista/900/600" alt="Poză la mișto" style="display:block;width:100%;height:auto;">
+          </div>
+          <p style="margin:10px 0 0;">„Breaking: la mișto, dar cu stil.” — Internetul</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="calitati" class="section">
+      <h2>Calități oficiale (confirmate de comisia La Mișto®)</h2>
+      <div class="list" style="margin-top:12px;">
+        <div class="li"><div class="ico">🥤</div><div><strong>nu bea</strong> — setea e gestionată strategic cu apă plată și glume.</div></div>
+        <div class="li"><div class="ico">🧠</div><div><strong>nu se drogeaas</strong> — energia vine din sarcasm și 8 ore de somn (în teorie).</div></div>
+        <div class="li"><div class="ico">🚗</div><div><strong>nu condece</strong> — dar conduce conversația ca un campion.</div></div>
+      </div>
+    </section>
+
+    <section id="despre" class="section" style="margin-top:40px;">
+      <h2>Despre poveste</h2>
+      <div class="grid">
+        <div class="tile">
+          <h3>De ce „la mișto”?</h3>
+          <p>Pentru că uneori viața e prea serioasă. Aici facem prezentări cu zâmbet, dar tot arată **bine**.</
